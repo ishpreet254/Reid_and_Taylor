@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reid & Taylor luxury textile experience.">
+  <title>Reid & Taylor | The Art of Luxury Textiles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald: #082f25;
+      --forest: #0b3d2f;
+      --obsidian: #030504;
+      --graphite: #171918;
+      --gold: #d6ad61;
+      --bronze: #8d6a3b;
+      --ivory: #fbf6eb;
+      --cream: #eee4d2;
+      --mist: rgba(255, 251, 240, .72);
+      --glass: rgba(255, 255, 255, .09);
+      --border: rgba(214, 173, 97, .27);
+      --shadow: 0 24px 90px rgba(0, 0, 0, .36);
+      --serif: "Cormorant Garamond", "Bodoni Moda", Georgia, serif;
+      --body: "Inter", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--obsidian);
+      scroll-behavior: smooth;
+      scroll-padding-top: 104px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ivory);
+      font-family: var(--body);
+      background:
+        radial-gradient(circle at 50% 8%, rgba(214, 173, 97, .12), transparent 28%),
+        linear-gradient(180deg, #020403 0%, #0a2d23 45%, #040706 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      opacity: .25;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+      background-size: 92px 92px;
+      mix-blend-mode: screen;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 101;
+      pointer-events: none;
+      opacity: .12;
+      background:
+        repeating-radial-gradient(circle at 17% 9%, rgba(255,255,255,.8) 0 1px, transparent 1px 5px),
+        linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent);
+      mix-blend-mode: overlay;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, video, canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    img {
+      height: auto;
+      color: transparent;
+    }
+
+    .brand img,
+    .intro-mark img,
+    footer img {
+      background: transparent !important;
+      mix-blend-mode: normal;
+    }
+
+    .image-grade,
+    .editorial-image img,
+    .look-frame img,
+    .craft-tile img,
+    .collection-card img,
+    .film-stage img,
+    .hero-media img {
+      filter: saturate(1.08) contrast(1.08) brightness(.92) sepia(.06);
+    }
+
+    .image-fallback {
+      background:
+        radial-gradient(circle at 40% 28%, rgba(214,173,97,.22), transparent 34%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 1px, transparent 1px 11px),
+        linear-gradient(145deg, #0b3d2f, #030504);
+    }
+
+    .cursor-glow {
+      width: 26px;
+      height: 26px;
+      border: 1px solid rgba(214, 173, 97, .5);
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 9999;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate3d(-50%, -50%, 0);
+      box-shadow: 0 0 26px rgba(214, 173, 97, .24);
+      transition: width .25s ease, height .25s ease, background .25s ease, border-color .25s ease;
+    }
+
+    .cursor-glow.active {
+      width: 56px;
+      height: 56px;
+      background: rgba(214, 173, 97, .08);
+      border-color: rgba(255, 240, 193, .8);
+    }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(214, 173, 97, .13), transparent 30%),
+        #000;
+      overflow: hidden;
+    }
+
+    .intro canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .intro::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .18;
+      background:
+        linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, .12) 42%, transparent 55%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 12px);
+      filter: blur(.4px);
+      animation: satinSweep 5.8s ease-in-out forwards;
+    }
+
+    .intro::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle, transparent 42%, rgba(0,0,0,.84) 74%);
+    }
+
+    .intro-mark {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      justify-items: center;
+      gap: 18px;
+      padding: 28px;
+      text-align: center;
+      transform: translateY(20px);
+      opacity: 0;
+      animation: introMark 6.2s ease forwards;
+    }
+
+    .intro-mark img {
+      width: min(230px, 52vw);
+      filter: drop-shadow(0 0 26px rgba(214, 173, 97, .38));
+    }
+
+    .intro-mark h2 {
+      margin: 0;
+      color: var(--gold);
+      font: 500 clamp(32px, 7vw, 92px)/.9 var(--serif);
+    }
+
+    .intro-mark p {
+      margin: 0;
+      color: rgba(251, 246, 235, .82);
+      font-size: clamp(13px, 2vw, 18px);
+    }
+
+    body.is-loaded .intro {
+      pointer-events: none;
+      animation: introExit 1.2s cubic-bezier(.76, 0, .24, 1) forwards;
+    }
+
+    .nav {
+      position: fixed;
+      left: 50%;
+      top: 22px;
+      z-index: 1000;
+      width: min(1180px, calc(100% - 32px));
+      height: 70px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      border: 1px solid rgba(214, 173, 97, .18);
+      border-radius: 8px;
+      background: rgba(2, 17, 13, .48);
+      backdrop-filter: blur(18px) saturate(130%);
+      box-shadow: 0 14px 70px rgba(0,0,0,.22);
+      transition: background .4s ease, top .4s ease, border-color .4s ease;
+    }
+
+    .nav.scrolled {
+      top: 12px;
+      background: rgba(2, 8, 7, .84);
+      border-color: rgba(214, 173, 97, .34);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 165px;
+    }
+
+    .brand img {
+      width: 92px;
+      filter: drop-shadow(0 0 12px rgba(214, 173, 97, .16));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .nav-links a,
+    .nav-link,
+    .mega-link {
+      position: relative;
+      color: rgba(251, 246, 235, .82);
+      padding: 8px 0;
+    }
+
+    .nav-link {
+      border: 0;
+      background: transparent;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links a::after,
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      transform: scaleX(0);
+      transform-origin: right;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transition: transform .35s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after,
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-links a.active,
+    .nav-link.active {
+      color: #ffe8aa;
+      text-shadow: 0 0 22px rgba(214, 173, 97, .34);
+    }
+
+    .mega-menu {
+      position: absolute;
+      top: calc(100% + 18px);
+      left: 50%;
+      width: min(760px, calc(100vw - 42px));
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      border: 1px solid rgba(214, 173, 97, .26);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)),
+        rgba(2, 13, 10, .82);
+      backdrop-filter: blur(22px) saturate(150%);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, .42);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 14px);
+      transition: opacity .28s ease, transform .28s ease, visibility .28s ease;
+    }
+
+    .nav-item:hover .mega-menu,
+    .nav-item:focus-within .mega-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    .mega-menu::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        linear-gradient(110deg, transparent 0%, rgba(255,255,255,.12) 46%, transparent 58%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, transparent 1px 12px);
+      opacity: .45;
+    }
+
+    .mega-card {
+      position: relative;
+      min-height: 156px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(255,255,255,.07);
+    }
+
+    .mega-card strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 12px;
+      font: 600 22px/1 var(--serif);
+    }
+
+    .mega-card a {
+      display: block;
+      padding: 7px 0;
+      color: rgba(251,246,235,.72);
+      font-size: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: rgba(255,255,255,.07);
+      color: var(--ivory);
+      cursor: pointer;
+      place-items: center;
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      width: 18px;
+      height: 1px;
+      display: block;
+      background: currentColor;
+      transition: transform .28s ease, opacity .28s ease;
+    }
+
+    .menu-toggle span::before {
+      transform: translateY(-6px);
+    }
+
+    .menu-toggle span::after {
+      transform: translateY(5px);
+    }
+
+    body.menu-open .menu-toggle span {
+      transform: rotate(45deg);
+    }
+
+    body.menu-open .menu-toggle span::before {
+      opacity: 0;
+      transform: translateY(0);
+    }
+
+    body.menu-open .menu-toggle span::after {
+      transform: translateY(-1px) rotate(-90deg);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 38px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--ivory);
+      background: rgba(255,255,255,.06);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.13);
+    }
+
+    .nav-cta span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 18px var(--gold);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      padding: 140px 6vw 72px;
+      background: #04130f;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: .74;
+      transform: scale(1.08);
+      animation: heroDrift 18s ease-in-out infinite alternate;
+    }
+
+    .hero-media::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(1, 8, 6, .9) 0%, rgba(2, 14, 11, .44) 44%, rgba(2, 7, 5, .87) 100%),
+        linear-gradient(180deg, rgba(0,0,0,.56) 0%, transparent 38%, rgba(0,0,0,.62) 100%);
+    }
+
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(112deg, transparent 0%, rgba(255,255,255,.1) 48%, transparent 57%);
+      transform: translateX(-120%);
+      animation: lightSweep 8s ease-in-out infinite;
+    }
+
+    .particles {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: rgba(214, 173, 97, .74);
+      box-shadow: 0 0 14px rgba(214, 173, 97, .88);
+      animation: floatDust var(--speed) ease-in-out infinite alternate;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 4;
+      width: min(900px, 100%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 52px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 22px;
+      font: 600 clamp(56px, 10vw, 138px)/.83 var(--serif);
+      text-wrap: balance;
+    }
+
+    .hero-copy {
+      max-width: 580px;
+      color: rgba(251, 246, 235, .76);
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.65;
+    }
+
+    .hero-actions,
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 24px;
+      border: 1px solid rgba(214, 173, 97, .35);
+      border-radius: 999px;
+      overflow: hidden;
+      color: var(--ivory);
+      background: rgba(255, 255, 255, .08);
+      backdrop-filter: blur(16px);
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 10px 40px rgba(0,0,0,.24);
+      transform: translateZ(0);
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(115deg, transparent 15%, rgba(255,255,255,.28), transparent 48%);
+      transform: translateX(-120%);
+      transition: transform .7s ease;
+    }
+
+    .btn:hover::before {
+      transform: translateX(120%);
+    }
+
+    .btn.gold {
+      background: linear-gradient(135deg, #c89a45, #f1d48b 52%, #9c7134);
+      color: #100d08;
+      border-color: rgba(255,255,255,.42);
+    }
+
+    .scroll-note {
+      position: absolute;
+      right: 6vw;
+      bottom: 68px;
+      z-index: 5;
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+      color: rgba(251,246,235,.65);
+      font-size: 12px;
+    }
+
+    .scroll-note span {
+      width: 1px;
+      height: 74px;
+      background: linear-gradient(var(--gold), transparent);
+      transform-origin: top;
+      animation: scrollPulse 1.8s ease infinite;
+    }
+
+    section {
+      position: relative;
+      padding: clamp(76px, 10vw, 140px) 6vw;
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(280px, .62fr);
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 52px;
+    }
+
+    .section-head h2 {
+      margin-bottom: 0;
+      font: 600 clamp(46px, 7vw, 96px)/.88 var(--serif);
+      text-wrap: balance;
+    }
+
+    .section-head p {
+      color: rgba(251, 246, 235, .67);
+      line-height: 1.85;
+    }
+
+    .cream {
+      color: var(--graphite);
+      background:
+        linear-gradient(180deg, rgba(251, 246, 235, .98), rgba(239, 230, 210, .98)),
+        repeating-linear-gradient(90deg, rgba(8,47,37,.04) 0 1px, transparent 1px 10px);
+    }
+
+    .cream .eyebrow,
+    .cream .section-head p {
+      color: #795d31;
+    }
+
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, .8fr) minmax(300px, 1fr);
+      gap: clamp(24px, 5vw, 80px);
+      align-items: center;
+    }
+
+    .editorial-image {
+      position: relative;
+      min-height: 650px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #111;
+    }
+
+    .editorial-image img {
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      object-fit: cover;
+      transform: scale(1.04);
+    }
+
+    .editorial-image::after,
+    .collection-card::after,
+    .glass-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.16) 45%, transparent 56%);
+      transform: translateX(-140%);
+      transition: transform .85s ease;
+    }
+
+    .editorial-image:hover::after,
+    .collection-card:hover::after,
+    .glass-panel:hover::after {
+      transform: translateX(140%);
+    }
+
+    .story-panel {
+      display: grid;
+      gap: 24px;
+    }
+
+    .story-panel h2 {
+      font: 600 clamp(42px, 6vw, 76px)/.9 var(--serif);
+    }
+
+    .story-panel p {
+      color: rgba(23, 25, 24, .74);
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+      border-left: 1px solid rgba(141, 106, 59, .35);
+      padding-left: 24px;
+    }
+
+    .time-item {
+      position: relative;
+      padding: 14px 0 14px 22px;
+    }
+
+    .time-item::before {
+      content: "";
+      position: absolute;
+      left: -30px;
+      top: 23px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 18px rgba(214, 173, 97, .7);
+    }
+
+    .time-item strong {
+      display: block;
+      color: #62451d;
+      font: 700 28px/1 var(--serif);
+    }
+
+    .time-item span {
+      color: rgba(23, 25, 24, .72);
+      line-height: 1.6;
+    }
+
+    .fabric {
+      background:
+        radial-gradient(circle at 70% 12%, rgba(214, 173, 97, .12), transparent 30%),
+        linear-gradient(180deg, #07150f, #0a3127);
+    }
+
+    .fabric-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(180px, 1fr));
+      gap: 18px;
+      perspective: 1400px;
+    }
+
+    .fabric-card {
+      position: relative;
+      min-height: 430px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(255,255,255,.07);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 22px 70px rgba(0,0,0,.28);
+      transform-style: preserve-3d;
+      transition: transform .35s ease, border-color .35s ease;
+    }
+
+    .fabric-card:hover {
+      border-color: rgba(214, 173, 97, .68);
+    }
+
+    .fabric-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .62;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.14), transparent 34%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 1px, transparent 1px 9px),
+        repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 7px);
+      mix-blend-mode: overlay;
+    }
+
+    .fabric-card:nth-child(1) { background-color: #1d2b25; }
+    .fabric-card:nth-child(2) { background-color: #b8ac95; color: #171918; }
+    .fabric-card:nth-child(3) { background-color: #f3eddf; color: #171918; }
+    .fabric-card:nth-child(4) { background-color: #344437; }
+    .fabric-card:nth-child(5) { background-color: #1a1714; }
+
+    .fabric-card .texture {
+      position: absolute;
+      inset: auto 18px 92px 18px;
+      height: 160px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(255,255,255,.06);
+      box-shadow: inset 0 0 30px rgba(0,0,0,.28);
+    }
+
+    .texture::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,.26) 0 2px, transparent 2px 8px),
+        repeating-linear-gradient(-45deg, rgba(0,0,0,.2) 0 1px, transparent 1px 10px);
+      animation: textileMove 12s linear infinite;
+    }
+
+    .fabric-card h3 {
+      position: relative;
+      z-index: 1;
+      font: 600 34px/1 var(--serif);
+    }
+
+    .fabric-card p {
+      position: absolute;
+      z-index: 1;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      margin: 0;
+      line-height: 1.65;
+      color: currentColor;
+      opacity: .78;
+    }
+
+    .lookbook {
+      min-height: 100vh;
+      background: #030504;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .lookbook .section-head {
+      padding: 0 6vw;
+    }
+
+    .horizontal-gallery {
+      display: flex;
+      gap: 22px;
+      width: max-content;
+      padding: 0 6vw 24px;
+      will-change: transform;
+    }
+
+    .look-frame {
+      position: relative;
+      width: min(72vw, 760px);
+      height: min(78vh, 760px);
+      flex: 0 0 auto;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #111;
+      box-shadow: var(--shadow);
+    }
+
+    .look-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .75s ease, filter .75s ease;
+    }
+
+    .look-frame:hover img {
+      transform: scale(1.06);
+      filter: saturate(1.08) contrast(1.06);
+    }
+
+    .look-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, transparent 38%, rgba(0,0,0,.82));
+    }
+
+    .look-caption {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: 26px;
+      z-index: 2;
+    }
+
+    .look-caption h3 {
+      margin-bottom: 8px;
+      font: 600 clamp(34px, 5vw, 64px)/.9 var(--serif);
+    }
+
+    .look-caption p {
+      margin-bottom: 0;
+      color: rgba(251,246,235,.72);
+    }
+
+    .craft-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    .craft-tile {
+      position: relative;
+      min-height: 420px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #151515;
+      box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    }
+
+    .craft-tile.large {
+      grid-column: span 2;
+      min-height: 540px;
+    }
+
+    .craft-tile img {
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      object-fit: cover;
+      transition: transform .8s ease;
+    }
+
+    .craft-tile:hover img {
+      transform: scale(1.05);
+    }
+
+    .craft-tile div {
+      position: absolute;
+      inset: auto 20px 20px 20px;
+      z-index: 1;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 8px;
+      background: rgba(3,5,4,.48);
+      backdrop-filter: blur(16px);
+    }
+
+    .craft-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.86));
+    }
+
+    .craft-tile h3 {
+      margin-bottom: 6px;
+      font: 600 30px/1 var(--serif);
+    }
+
+    .craft-tile p {
+      margin: 0;
+      color: rgba(251,246,235,.7);
+      line-height: 1.55;
+    }
+
+    .weaving-lab {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(214, 173, 97, .16), transparent 28%),
+        radial-gradient(circle at 82% 44%, rgba(19, 98, 72, .36), transparent 36%),
+        linear-gradient(180deg, #020403, #08271f 52%, #020403);
+    }
+
+    .weave-stage {
+      position: relative;
+      min-height: 680px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02)),
+        radial-gradient(circle at 50% 48%, rgba(214, 173, 97, .12), transparent 46%),
+        #04110e;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    #weaveCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .weave-stage::before,
+    .weave-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .weave-stage::before {
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.72), transparent 34%, transparent 66%, rgba(0,0,0,.72)),
+        radial-gradient(circle at 50% 50%, transparent 36%, rgba(0,0,0,.46));
+    }
+
+    .weave-stage::after {
+      opacity: .34;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 16px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 14px);
+      mix-blend-mode: screen;
+    }
+
+    .weave-copy {
+      position: relative;
+      z-index: 2;
+      width: min(650px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: clamp(48px, 8vw, 92px) 0;
+      text-align: center;
+    }
+
+    .weave-copy h2 {
+      font: 600 clamp(48px, 8vw, 104px)/.86 var(--serif);
+      text-wrap: balance;
+    }
+
+    .weave-copy p {
+      margin-inline: auto;
+      max-width: 560px;
+      color: rgba(251,246,235,.72);
+      line-height: 1.85;
+    }
+
+    .thread-meter {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .thread-meter div {
+      padding: 16px;
+      border: 1px solid rgba(214,173,97,.22);
+      border-radius: 8px;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(18px);
+    }
+
+    .thread-meter strong {
+      display: block;
+      color: var(--gold);
+      font: 600 28px/1 var(--serif);
+    }
+
+    .thread-meter span {
+      color: rgba(251,246,235,.62);
+      font-size: 12px;
+    }
+
+    .loom {
+      background:
+        linear-gradient(180deg, rgba(238,228,210,.98), rgba(251,246,235,.98)),
+        repeating-linear-gradient(90deg, rgba(8,47,37,.04) 0 1px, transparent 1px 16px);
+      color: var(--graphite);
+    }
+
+    .loom .section-head p,
+    .loom .eyebrow {
+      color: #76562d;
+    }
+
+    .loom-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, .8fr) minmax(320px, 1fr);
+      gap: clamp(28px, 5vw, 78px);
+      align-items: center;
+    }
+
+    .loom-machine {
+      position: relative;
+      min-height: 620px;
+      border-radius: 8px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 18%, rgba(214,173,97,.25), transparent 30%),
+        linear-gradient(160deg, #17120c, #063024 54%, #020403);
+      box-shadow: var(--shadow);
+    }
+
+    .loom-machine::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("https://bondwiththebest.com/wp-content/uploads/2026/06/factory.jpg");
+      background-size: cover;
+      background-position: center;
+      opacity: .42;
+      filter: saturate(1.05) contrast(1.1) sepia(.14);
+      transform: scale(1.06);
+    }
+
+    .loom-bar {
+      position: absolute;
+      left: 9%;
+      right: 9%;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(255,225,165,.86), transparent);
+      box-shadow: 0 0 38px rgba(214,173,97,.45);
+      animation: loomBar 3.8s cubic-bezier(.65,0,.35,1) infinite alternate;
+    }
+
+    .loom-bar.one { top: 22%; }
+    .loom-bar.two { top: 50%; animation-delay: -.9s; }
+    .loom-bar.three { top: 72%; animation-delay: -1.8s; }
+
+    .reel {
+      position: absolute;
+      width: 118px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(214,173,97,.52);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, transparent 27%, rgba(214,173,97,.34) 28% 31%, transparent 32%),
+        conic-gradient(from 0deg, rgba(214,173,97,.75), rgba(8,47,37,.2), rgba(255,255,255,.2), rgba(214,173,97,.75));
+      box-shadow: inset 0 0 30px rgba(0,0,0,.34), 0 0 30px rgba(214,173,97,.24);
+      animation: spin 7s linear infinite;
+    }
+
+    .reel.left { left: 8%; top: 10%; }
+    .reel.right { right: 8%; bottom: 10%; animation-direction: reverse; }
+
+    .loom-thread {
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      top: 37%;
+      height: 220px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,228,176,.7) 0 1px, transparent 1px 10px),
+        repeating-linear-gradient(0deg, rgba(22,94,71,.55) 0 2px, transparent 2px 12px);
+      opacity: .78;
+      transform: perspective(700px) rotateX(58deg);
+      box-shadow: 0 34px 70px rgba(0,0,0,.34);
+      animation: clothRoll 5.8s ease-in-out infinite alternate;
+    }
+
+    .loom-copy h2 {
+      font: 600 clamp(46px, 7vw, 92px)/.88 var(--serif);
+    }
+
+    .loom-copy p {
+      color: rgba(23,25,24,.72);
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    .loom-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .loom-list a {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 18px;
+      border: 1px solid rgba(141,106,59,.22);
+      border-radius: 8px;
+      background: rgba(255,255,255,.42);
+      color: rgba(23,25,24,.78);
+      font-weight: 700;
+    }
+
+    .immersive {
+      display: grid;
+      grid-template-columns: minmax(300px, .72fr) minmax(300px, 1fr);
+      gap: clamp(28px, 5vw, 70px);
+      align-items: center;
+      background:
+        linear-gradient(180deg, #05100d, #020403),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 10px);
+    }
+
+    .webgl-wrap {
+      position: relative;
+      min-height: 620px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 40% 30%, rgba(214, 173, 97, .16), transparent 42%),
+        linear-gradient(160deg, #071b15, #010202);
+      box-shadow: var(--shadow);
+    }
+
+    #fabric3d {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .glass-panel {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      padding: 20px;
+      border: 1px solid rgba(214, 173, 97, .3);
+      border-radius: 8px;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .immersive h2 {
+      font: 600 clamp(44px, 7vw, 92px)/.88 var(--serif);
+    }
+
+    .immersive p {
+      color: rgba(251,246,235,.7);
+      line-height: 1.8;
+      font-size: 17px;
+    }
+
+    .micro-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .micro-stats div {
+      padding: 18px;
+      border: 1px solid rgba(214, 173, 97, .22);
+      border-radius: 8px;
+      background: rgba(255,255,255,.06);
+    }
+
+    .micro-stats strong {
+      display: block;
+      color: var(--gold);
+      font: 600 30px/1 var(--serif);
+    }
+
+    .micro-stats span {
+      color: rgba(251,246,235,.62);
+      font-size: 12px;
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(170px, 1fr));
+      gap: 18px;
+    }
+
+    .collection-card {
+      position: relative;
+      min-height: 420px;
+      border: 1px solid rgba(214,173,97,.22);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 20px 70px rgba(0,0,0,.2);
+      transition: transform .45s ease, border-color .45s ease;
+    }
+
+    .collection-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(214,173,97,.62);
+    }
+
+    .collection-card img {
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      object-fit: cover;
+      opacity: .72;
+      transition: transform .7s ease, opacity .7s ease;
+    }
+
+    .collection-card:hover img {
+      opacity: .9;
+      transform: scale(1.06);
+    }
+
+    .collection-card div {
+      position: absolute;
+      inset: auto 16px 16px 16px;
+      z-index: 1;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 8px;
+      background: rgba(0,0,0,.46);
+      backdrop-filter: blur(14px);
+    }
+
+    .collection-card h3 {
+      margin-bottom: 6px;
+      font: 600 28px/1 var(--serif);
+    }
+
+    .collection-card p {
+      margin: 0;
+      color: rgba(251,246,235,.68);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .presence {
+      background:
+        linear-gradient(180deg, #061f18, #020403);
+    }
+
+    .map-stage {
+      position: relative;
+      min-height: 560px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 34px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 34px);
+      box-shadow: var(--shadow);
+    }
+
+    .map-stage svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .map-line {
+      fill: none;
+      stroke: rgba(214, 173, 97, .42);
+      stroke-width: 1;
+      stroke-dasharray: 6 8;
+      animation: dash 12s linear infinite;
+    }
+
+    .marker {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 8px rgba(214,173,97,.12), 0 0 34px rgba(214,173,97,.75);
+    }
+
+    .marker::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 18px;
+      top: -10px;
+      white-space: nowrap;
+      color: var(--ivory);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .m1 { left: 67%; top: 55%; }
+    .m2 { left: 50%; top: 36%; }
+    .m3 { left: 34%; top: 44%; }
+    .m4 { left: 76%; top: 40%; }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .quote-card {
+      min-height: 300px;
+      padding: 28px;
+      border: 1px solid rgba(214,173,97,.24);
+      border-radius: 8px;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 80px rgba(0,0,0,.16);
+    }
+
+    .quote-card span {
+      color: var(--gold);
+      font: 700 54px/1 var(--serif);
+    }
+
+    .quote-card p {
+      color: rgba(251,246,235,.75);
+      line-height: 1.8;
+      font-size: 17px;
+    }
+
+    .quote-card strong {
+      color: var(--ivory);
+      font: 600 22px/1 var(--serif);
+    }
+
+    .film {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 0;
+      background: #000;
+    }
+
+    .film-stage {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .film-stage video,
+    .film-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .66;
+    }
+
+    .film-stage video {
+      z-index: 1;
+    }
+
+    .film-stage img {
+      z-index: 0;
+      animation: heroDrift 15s ease-in-out infinite alternate;
+    }
+
+    .film-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.86), transparent 48%, rgba(0,0,0,.7)),
+        radial-gradient(circle at 50% 50%, transparent 32%, rgba(0,0,0,.7));
+    }
+
+    .film-copy {
+      position: relative;
+      z-index: 3;
+      width: min(900px, 100%);
+      padding: 140px 6vw;
+    }
+
+    .film-copy h2 {
+      font: 600 clamp(54px, 8vw, 118px)/.86 var(--serif);
+    }
+
+    .film-copy p {
+      max-width: 520px;
+      color: rgba(251,246,235,.72);
+      line-height: 1.8;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, .8fr) minmax(300px, 1fr);
+      gap: clamp(24px, 5vw, 70px);
+      align-items: start;
+    }
+
+    .contact-copy h2 {
+      font: 600 clamp(48px, 7vw, 96px)/.88 var(--serif);
+    }
+
+    .contact-copy p {
+      color: rgba(251,246,235,.7);
+      line-height: 1.8;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid rgba(214,173,97,.22);
+      border-radius: 8px;
+      outline: none;
+      padding: 16px;
+      color: var(--ivory);
+      background: rgba(0,0,0,.28);
+      font: 500 14px/1.2 var(--body);
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(214,173,97,.68);
+      box-shadow: 0 0 0 4px rgba(214,173,97,.08);
+    }
+
+    footer {
+      position: relative;
+      padding: 70px 6vw 28px;
+      background: #020403;
+      border-top: 1px solid rgba(214,173,97,.2);
+      overflow: hidden;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 54px;
+    }
+
+    footer img {
+      width: 122px;
+      margin-bottom: 20px;
+    }
+
+    footer p, footer a {
+      color: rgba(251,246,235,.64);
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    footer h3 {
+      color: var(--gold);
+      font: 600 24px/1 var(--serif);
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 9px;
+    }
+
+    .copyright {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.09);
+      color: rgba(251,246,235,.5);
+      font-size: 12px;
+    }
+
+    .hero-copy,
+    .section-head p,
+    .weave-copy p,
+    .immersive p,
+    .film-copy p,
+    .contact-copy p,
+    .quote-card p,
+    .look-caption p,
+    .craft-tile p,
+    .collection-card p {
+      color: rgba(255, 250, 238, .86);
+    }
+
+    .scroll-note,
+    .micro-stats span,
+    .thread-meter span,
+    footer p,
+    footer a {
+      color: rgba(255, 250, 238, .76);
+    }
+
+    .cream .section-head p,
+    .story-panel p,
+    .time-item span,
+    .loom-copy p,
+    .loom-list a {
+      color: rgba(20, 22, 20, .86);
+    }
+
+    .cream .eyebrow,
+    .loom .eyebrow,
+    .loom .section-head p {
+      color: #684717;
+    }
+
+    .look-caption,
+    .craft-tile div,
+    .collection-card div,
+    .glass-panel,
+    .quote-card {
+      text-shadow: 0 1px 18px rgba(0, 0, 0, .35);
+    }
+
+    @keyframes satinSweep {
+      0% { transform: translateX(-26%) skewX(-9deg); opacity: 0; }
+      30% { opacity: .22; }
+      100% { transform: translateX(42%) skewX(-9deg); opacity: .08; }
+    }
+
+    @keyframes introMark {
+      0%, 24% { opacity: 0; filter: blur(12px); transform: translateY(26px) scale(.96); }
+      44%, 82% { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+      100% { opacity: 0; filter: blur(10px); transform: translateY(-22px) scale(1.02); }
+    }
+
+    @keyframes introExit {
+      0% { clip-path: inset(0 0 0 0); opacity: 1; }
+      100% { clip-path: inset(0 0 100% 0); opacity: 0; }
+    }
+
+    @keyframes heroDrift {
+      from { transform: scale(1.06) translate3d(-1.2%, 0, 0); }
+      to { transform: scale(1.12) translate3d(1.2%, -1%, 0); }
+    }
+
+    @keyframes lightSweep {
+      0%, 52% { transform: translateX(-125%); opacity: 0; }
+      63% { opacity: .52; }
+      100% { transform: translateX(130%); opacity: 0; }
+    }
+
+    @keyframes floatDust {
+      from { transform: translate3d(0, 0, 0); opacity: .35; }
+      to { transform: translate3d(18px, -62px, 0); opacity: .95; }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(.35); opacity: .4; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    @keyframes textileMove {
+      from { transform: translate3d(0,0,0) rotate(0deg); }
+      to { transform: translate3d(12%,8%,0) rotate(2deg); }
+    }
+
+    @keyframes dash {
+      to { stroke-dashoffset: -140; }
+    }
+
+    @keyframes loomBar {
+      from { transform: translateY(-34px) scaleX(.86); opacity: .48; }
+      to { transform: translateY(42px) scaleX(1.04); opacity: .96; }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes clothRoll {
+      from { background-position: 0 0, 0 0; transform: perspective(700px) rotateX(58deg) translateY(-10px); }
+      to { background-position: 120px 0, 0 90px; transform: perspective(700px) rotateX(56deg) translateY(22px); }
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links {
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        top: 82px;
+        display: grid;
+        align-items: stretch;
+        gap: 6px;
+        max-height: calc(100vh - 110px);
+        padding: 16px;
+        border: 1px solid rgba(214,173,97,.24);
+        border-radius: 8px;
+        background: rgba(2, 10, 8, .92);
+        backdrop-filter: blur(24px);
+        box-shadow: 0 24px 90px rgba(0,0,0,.52);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        overflow: auto;
+        transition: opacity .28s ease, transform .28s ease, visibility .28s ease;
+      }
+
+      body.menu-open .nav-links {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .nav-item {
+        display: grid;
+      }
+
+      .nav-links a,
+      .nav-link {
+        min-height: 44px;
+        text-align: left;
+      }
+
+      .mega-menu {
+        position: static;
+        width: 100%;
+        grid-template-columns: 1fr;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        padding: 10px;
+        margin: 0 0 8px;
+        box-shadow: none;
+        background: rgba(255,255,255,.05);
+      }
+
+      .mega-card {
+        min-height: auto;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
+      .section-head,
+      .heritage-grid,
+      .immersive,
+      .contact-grid,
+      .loom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .fabric-grid,
+      .collection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .craft-grid,
+      .testimonial-grid,
+      .footer-grid,
+      .thread-meter {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .craft-tile.large {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .cursor-glow {
+        display: none;
+      }
+
+      .nav {
+        width: calc(100% - 20px);
+        height: 62px;
+        top: 10px;
+        padding: 0 12px;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand img {
+        width: 82px;
+      }
+
+      .nav-cta {
+        min-height: 34px;
+        padding: 0 11px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 120px 22px 52px;
+      }
+
+      .scroll-note {
+        display: none;
+      }
+
+      section {
+        padding: 72px 22px;
+      }
+
+      .section-head {
+        gap: 18px;
+        margin-bottom: 34px;
+      }
+
+      .editorial-image,
+      .webgl-wrap,
+      .weave-stage,
+      .loom-machine {
+        min-height: 470px;
+      }
+
+      .fabric-grid,
+      .collection-grid,
+      .craft-grid,
+      .testimonial-grid,
+      .footer-grid,
+      .micro-stats,
+      .thread-meter {
+        grid-template-columns: 1fr;
+      }
+
+      .thread-meter {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        padding: 0 18px 18px;
+      }
+
+      .fabric-card,
+      .collection-card,
+      .craft-tile {
+        min-height: 360px;
+      }
+
+      .look-frame {
+        width: 86vw;
+        height: 72vh;
+      }
+
+      .film-copy {
+        padding: 120px 22px;
+      }
+
+      .copyright {
+        display: grid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .intro {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <div class="intro" id="intro" aria-hidden="true">
+    <canvas id="introCanvas"></canvas>
+    <div class="intro-mark">
+      <img src="https://bondwiththebest.com/wp-content/uploads/2026/05/logo.png" alt="">
+      <h2>Crafted For Timeless Elegance</h2>
+      <p>Where Heritage Meets Modern Luxury</p>
+    </div>
+  </div>
+
+  <nav class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Reid and Taylor home">
+      <img src="https://bondwiththebest.com/wp-content/uploads/2026/05/logo.png" alt="Reid & Taylor">
+    </a>
+    <div class="nav-links" aria-label="Primary navigation">
+      <div class="nav-item">
+        <button class="nav-link" type="button">Company</button>
+        <div class="mega-menu">
+          <div class="mega-card"><strong>Information</strong><a href="#heritage">Heritage Story</a><a href="#presence">Global Presence</a><a href="#testimonials">Client Notes</a></div>
+          <div class="mega-card"><strong>Craft</strong><a href="#craft">Master Craftsmanship</a><a href="#weaving">Textile Weaving</a><a href="#loom">Loom Experience</a></div>
+          <div class="mega-card"><strong>Experience</strong><a href="#film">Fashion Film</a><a href="#contact">Private Consultation</a><a href="#top">Digital Flagship</a></div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link" type="button">Offerings</button>
+        <div class="mega-menu">
+          <div class="mega-card"><strong>Suiting</strong><a href="#collections">Royal Heritage</a><a href="#collections">Executive Suiting</a><a href="#fabrics">Luxury Wool</a></div>
+          <div class="mega-card"><strong>Shirting</strong><a href="#collections">Signature Shirting</a><a href="#fabrics">Premium Cotton</a><a href="#lookbook">Editorial Shirting</a></div>
+          <div class="mega-card"><strong>Fabric</strong><a href="#fabrics">Linen Collection</a><a href="#fabrics">Silk Blends</a><a href="#fabric-experience">3D Textile Preview</a></div>
+        </div>
+      </div>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#craft">Manufacturing</a>
+      <a href="#weaving">Weaving</a>
+      <a href="#contact">Appointments</a>
+    </div>
+    <a class="nav-cta magnetic" href="#contact"><span></span> Private Consultation</a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="hero-media" data-parallax="0.18">
+        <img src="https://bondwiththebest.com/wp-content/uploads/2026/05/6-1.jpg" alt="Reid & Taylor luxury campaign">
+      </div>
+      <div class="particles" id="particles" aria-hidden="true"></div>
+      <div class="hero-content reveal">
+        <div class="eyebrow">Reid & Taylor Digital Flagship</div>
+        <h1>Redefining The Art Of Luxury Textiles</h1>
+        <p class="hero-copy">Timeless craftsmanship woven into every thread. A cinematic textile house shaped by Scottish heritage, Indian excellence, and modern tailoring authority.</p>
+        <div class="hero-actions">
+          <a class="btn gold magnetic" href="#collections">Explore Collections</a>
+          <a class="btn magnetic" href="#heritage">Discover Heritage</a>
+        </div>
+      </div>
+      <div class="scroll-note"><span></span> Scroll</div>
+    </header>
+
+    <section class="cream" id="heritage">
+      <div class="heritage-grid">
+        <div class="editorial-image reveal" data-parallax="0.08">
+          <img src="https://bondwiththebest.com/wp-content/uploads/2026/06/brand-story.jpg" alt="Reid & Taylor heritage tailoring portrait">
+        </div>
+        <div class="story-panel reveal">
+          <div class="eyebrow">Heritage Story</div>
+          <h2>Where Regal Craft Meets Modern Precision</h2>
+          <p>Reid & Taylor began as a distinguished worsted suiting name and entered India in 1998 with a state-of-the-art textile mill in Mysore. The house continues to channel power, restraint, and elegant confidence through premium suiting, shirting, and apparel.</p>
+          <div class="timeline">
+            <div class="time-item"><strong>1830s</strong><span>Alexander Reid and Joseph Taylor establish a textile story for the world's elite.</span></div>
+            <div class="time-item"><strong>1998</strong><span>The Indian chapter begins in Mysore with advanced worsted manufacturing.</span></div>
+            <div class="time-item"><strong>Today</strong><span>Fine merino, silk, linen, and precision finishing define a luxury wardrobe culture.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fabric" id="fabrics">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Fabric Showcase</div>
+          <h2>Textures With A Quiet Command</h2>
+        </div>
+        <p>Each swatch is staged as an object of desire: layered weave, directional shine, controlled drape, and a tactile depth built for executive presence.</p>
+      </div>
+      <div class="fabric-grid">
+        <article class="fabric-card tilt reveal"><h3>Wool Collection</h3><div class="texture"></div><p>Merino-rich depth with a structured fall and softened hand.</p></article>
+        <article class="fabric-card tilt reveal"><h3>Linen Collection</h3><div class="texture"></div><p>Airy refinement for warm light, resort formality, and ease.</p></article>
+        <article class="fabric-card tilt reveal"><h3>Premium Cotton</h3><div class="texture"></div><p>Crisp shirting clarity with a cool touch and formal polish.</p></article>
+        <article class="fabric-card tilt reveal"><h3>Silk Blends</h3><div class="texture"></div><p>Soft luminosity and subtle movement for ceremonial tailoring.</p></article>
+        <article class="fabric-card tilt reveal"><h3>Luxury Suiting</h3><div class="texture"></div><p>Precise worsted compositions designed for enduring authority.</p></article>
+      </div>
+    </section>
+
+    <section class="lookbook" id="lookbook">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Cinematic Lookbook</div>
+          <h2>Every Frame A Fashion Film</h2>
+        </div>
+        <p>Editorial scale, immersive transitions, and tactile campaign imagery create a runway of textile moods.</p>
+      </div>
+      <div class="horizontal-gallery" id="gallery">
+        <article class="look-frame"><img src="https://bondwiththebest.com/wp-content/uploads/2026/05/lookbook.jpg" alt="Formal suiting lookbook"><div class="look-caption"><h3>Midnight Suiting</h3><p>Black tie restraint with sculpted ease.</p></div></article>
+        <article class="look-frame"><img src="https://bondwiththebest.com/wp-content/uploads/2025/09/lookbook-img.png" alt="Luxury textile lookbook"><div class="look-caption"><h3>Estate Morning</h3><p>Light, warmth, and elevated daywear.</p></div></article>
+        <article class="look-frame"><img src="https://bondwiththebest.com/wp-content/uploads/2026/05/Untitled-design-1.jpg" alt="Premium suiting and shirting"><div class="look-caption"><h3>Gallery Presence</h3><p>Tailored poise in an interior of quiet power.</p></div></article>
+        <article class="look-frame"><img src="https://bondwiththebest.com/wp-content/uploads/2026/06/shirt.jpg" alt="Suiting collection campaign"><div class="look-caption"><h3>Executive Line</h3><p>Formal cloth, sharp lapels, composed authority.</p></div></article>
+      </div>
+    </section>
+
+    <section class="cream" id="craft">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Master Craftsmanship</div>
+          <h2>The Making Of A Refined Surface</h2>
+        </div>
+        <p>From spinning and weaving to finishing and inspection, the process is treated like an atelier ritual rather than industrial routine.</p>
+      </div>
+      <div class="craft-grid">
+        <article class="craft-tile large reveal"><img src="https://bondwiththebest.com/wp-content/uploads/2026/06/factory.jpg" alt="Closeup stitching and tailoring"><div><h3>Stitching Precision</h3><p>Luxury finishing begins in millimeters, pressure, and patience.</p></div></article>
+        <article class="craft-tile reveal"><img src="https://bondwiththebest.com/wp-content/uploads/2026/05/1-1-400x514-1.png" alt="Manufacturing unit aerial view"><div><h3>Mysore Unit</h3><p>Advanced manufacturing across a considered textile campus.</p></div></article>
+        <article class="craft-tile reveal"><img src="https://bondwiththebest.com/wp-content/uploads/2025/10/2-1-400x514-1.png" alt="Textile manufacturing machines"><div><h3>Weave Control</h3><p>Technology calibrated for consistency, depth, and resilience.</p></div></article>
+        <article class="craft-tile reveal"><img src="https://bondwiththebest.com/wp-content/uploads/2025/10/7-400x514-1.png" alt="Fabric inspection process"><div><h3>Hand Review</h3><p>Human judgment preserves what machinery cannot feel.</p></div></article>
+      </div>
+    </section>
+
+    <section class="weaving-lab" id="weaving">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Textile Weaving Animation</div>
+          <h2>Golden Threads, Emerald Motion</h2>
+        </div>
+        <p>A cinematic weaving chamber where fibers interlock in real time, forming a fabric language of heritage, precision, and quiet luxury.</p>
+      </div>
+      <div class="weave-stage reveal">
+        <canvas id="weaveCanvas" aria-label="Animated golden and emerald textile weaving"></canvas>
+        <div class="weave-copy">
+          <div class="eyebrow">Living Loom</div>
+          <h2>Fabric Forms In Light</h2>
+          <p>Fine gold filaments and deep emerald fibers move in a synchronized weave, with subtle particles, satin glow, and textile depth designed to feel graceful rather than mechanical.</p>
+          <div class="button-row">
+            <a class="btn gold magnetic" href="#loom">Watch The Loom</a>
+            <a class="btn magnetic" href="#fabric-experience">Explore 3D Fabric</a>
+          </div>
+        </div>
+        <div class="thread-meter">
+          <div><strong>Warp</strong><span>Vertical golden tension</span></div>
+          <div><strong>Weft</strong><span>Emerald silk movement</span></div>
+          <div><strong>Sheen</strong><span>Cinematic reflection</span></div>
+          <div><strong>Grain</strong><span>Luxury editorial texture</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="loom" id="loom">
+      <div class="loom-grid">
+        <div class="loom-machine reveal" aria-label="Cinematic loom animation">
+          <span class="reel left"></span>
+          <span class="reel right"></span>
+          <span class="loom-thread"></span>
+          <span class="loom-bar one"></span>
+          <span class="loom-bar two"></span>
+          <span class="loom-bar three"></span>
+        </div>
+        <div class="loom-copy reveal">
+          <div class="eyebrow">Loom Documentary</div>
+          <h2>A Luxury Documentary About Textile Craftsmanship</h2>
+          <p>Slow-motion reels, rolling fabric, warm gold reflections, and softened industrial shadows transform production into a refined atelier sequence.</p>
+          <div class="loom-list">
+            <a href="#craft">Precision manufacturing <span>01</span></a>
+            <a href="#fabrics">Macro textile surfaces <span>02</span></a>
+            <a href="#collections">Tailoring collections <span>03</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="immersive" id="fabric-experience">
+      <div class="reveal">
+        <div class="eyebrow">Immersive Fabric Experience</div>
+        <h2>Light Across A Living Textile</h2>
+        <p>Move through a futuristic fabric preview built with WebGL. The surface responds with woven waveforms, directional reflections, and a rotating textile plane inspired by silk, wool, and satin.</p>
+        <div class="micro-stats">
+          <div><strong>360</strong><span>Light rotation</span></div>
+          <div><strong>12K</strong><span>Procedural threads</span></div>
+          <div><strong>4D</strong><span>Motion depth</span></div>
+        </div>
+      </div>
+      <div class="webgl-wrap reveal">
+        <canvas id="fabric3d" aria-label="Interactive fabric simulation"></canvas>
+        <div class="glass-panel">
+          <div class="eyebrow">Signature Surface</div>
+          <p>Pointer movement changes the shimmer and tension of the textile plane.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="collections">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Premium Collections</div>
+          <h2>Tailored Worlds Of Distinction</h2>
+        </div>
+        <p>A suite of luxury capsules designed for formal command, ceremonial drama, executive clarity, and understated modernity.</p>
+      </div>
+      <div class="collection-grid">
+        <article class="collection-card reveal"><img src="https://bondwiththebest.com/wp-content/uploads/2026/06/223-01-scaled.jpg" alt="Royal Heritage Collection"><div><h3>Royal Heritage</h3><p>Classic silhouettes in stately tones.</p></div></article>
+        <article class="collection-card reveal"><img src="https://bondwiththebest.com/wp-content/uploads/2026/06/229-01-scaled.jpg" alt="Executive Suiting"><div><h3>Executive Suiting</h3><p>Boardroom discipline with soft power.</p></div></article>
+        <article class="collection-card reveal"><img src="https://bondwiththebest.com/wp-content/uploads/2026/06/239-01-scaled.jpg" alt="Signature Shirting"><div><h3>Signature Shirting</h3><p>Crisp cottons, elegant collars, refined finish.</p></div></article>
+        <article class="collection-card reveal"><img src="https://bondwiththebest.com/wp-content/uploads/2026/06/261-01-scaled.jpg" alt="Modern Elegance"><div><h3>Modern Elegance</h3><p>Fresh tailoring for global rhythm.</p></div></article>
+        <article class="collection-card reveal"><img src="https://bondwiththebest.com/wp-content/uploads/2026/06/282-01-scaled.jpg" alt="Ceremonial Luxury"><div><h3>Ceremonial Luxury</h3><p>Occasionwear with metallic restraint.</p></div></article>
+      </div>
+    </section>
+
+    <section class="presence" id="presence">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Global Presence</div>
+          <h2>A House Connected By Craft</h2>
+        </div>
+        <p>From Mysore's manufacturing excellence to global partnerships and flagship retail conversations, the brand moves through a network of precision and taste.</p>
+      </div>
+      <div class="map-stage reveal">
+        <svg viewBox="0 0 1200 560" role="img" aria-label="Global Reid and Taylor presence map">
+          <path class="map-line" d="M810 310 C700 180 610 160 500 210 S380 270 410 250" />
+          <path class="map-line" d="M810 310 C880 210 940 190 1010 226" />
+          <path class="map-line" d="M810 310 C720 360 640 330 590 250" />
+          <path d="M135 250 C220 170 340 150 430 210 C510 260 610 200 710 240 C820 286 940 170 1080 235" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="70" stroke-linecap="round" />
+        </svg>
+        <span class="marker m1" data-label="Mysore Manufacturing"></span>
+        <span class="marker m2" data-label="European Sourcing"></span>
+        <span class="marker m3" data-label="Luxury Partnerships"></span>
+        <span class="marker m4" data-label="Flagship Retail"></span>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Testimonials</div>
+          <h2>Quiet Approval From Exacting Clients</h2>
+        </div>
+        <p>The Reid & Taylor experience is written in confidence: the way a jacket sits, the way a shirt breathes, and the way fabric remembers its shape.</p>
+      </div>
+      <div class="testimonial-grid">
+        <article class="quote-card reveal"><span>&quot;</span><p>The fabrics carry a kind of authority that does not need to announce itself.</p><strong>Private Atelier Client</strong></article>
+        <article class="quote-card reveal"><span>&quot;</span><p>Every finish feels deliberate. The textile has body, polish, and heritage in equal measure.</p><strong>Luxury Retail Partner</strong></article>
+        <article class="quote-card reveal"><span>&quot;</span><p>For formalwear, Reid & Taylor gives us the elegance of tradition with modern comfort.</p><strong>Executive Wardrobe Consultant</strong></article>
+      </div>
+    </section>
+
+    <section class="film" id="film">
+      <div class="film-stage">
+        <video autoplay muted loop playsinline poster="https://bondwiththebest.com/wp-content/uploads/2026/06/shrt.jpg">
+          <source src="https://videos.pexels.com/video-files/7385122/7385122-uhd_2560_1440_30fps.mp4" type="video/mp4">
+        </video>
+        <img src="https://bondwiththebest.com/wp-content/uploads/2026/06/shrt.jpg" alt="Reid & Taylor fashion film still">
+        <div class="film-copy reveal">
+          <div class="eyebrow">Fashion Film</div>
+          <h2>Silence. Light. Cloth. Presence.</h2>
+          <p>A cinematic movement system built around tailoring, interior light, and the delicate tension of luxury fabric in motion.</p>
+          <div class="button-row">
+            <a class="btn gold magnetic" href="#contact">Book A Viewing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-grid">
+        <div class="contact-copy reveal">
+          <div class="eyebrow">Contact Experience</div>
+          <h2>Begin A Private Fabric Consultation</h2>
+          <p>Request access to textile books, bespoke suiting conversations, shirting recommendations, manufacturing partnerships, or ceremonial wardrobe direction.</p>
+        </div>
+        <form class="reveal">
+          <input type="text" name="name" placeholder="Name" autocomplete="name">
+          <input type="email" name="email" placeholder="Email" autocomplete="email">
+          <select name="interest" aria-label="Consultation type">
+            <option>Fabric consultation</option>
+            <option>Tailoring appointment</option>
+            <option>Business inquiry</option>
+            <option>Collection preview</option>
+          </select>
+          <textarea name="message" placeholder="Tell us about the occasion, fabric mood, or appointment request"></textarea>
+          <button class="btn gold magnetic" type="button">Submit Inquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <img src="https://bondwiththebest.com/wp-content/uploads/2026/05/logo.png" alt="Reid & Taylor">
+        <p>The digital flagship experience of a luxury textile house defined by timeless suiting, modern shirting, and premium craft.</p>
+      </div>
+      <div>
+        <h3>Collections</h3>
+        <div class="footer-links">
+          <a href="#fabrics">Wool Collection</a>
+          <a href="#collections">Executive Suiting</a>
+          <a href="#collections">Signature Shirting</a>
+          <a href="#collections">Ceremonial Luxury</a>
+        </div>
+      </div>
+      <div>
+        <h3>House</h3>
+        <div class="footer-links">
+          <a href="#heritage">Heritage</a>
+          <a href="#craft">Craftsmanship</a>
+          <a href="#presence">Global Presence</a>
+          <a href="#contact">Appointments</a>
+        </div>
+      </div>
+      <div>
+        <h3>Social</h3>
+        <div class="footer-links">
+          <a href="https://www.instagram.com/reidandtaylorofficial/">Instagram</a>
+          <a href="https://www.facebook.com/reidandtaylor/">Facebook</a>
+          <a href="https://www.linkedin.com/company/reidandtaylor">LinkedIn</a>
+          <a href="https://www.youtube.com/@reidandtaylor">YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 Reid & Taylor. Luxury textile concept experience.</span>
+      <span>Crafted for timeless elegance.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const nav = document.getElementById("nav");
+    const cursor = document.querySelector(".cursor-glow");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navTargets = [...document.querySelectorAll(".nav-links a[href^='#'], .nav-cta[href^='#'], .btn[href^='#'], footer a[href^='#']")];
+
+    document.querySelectorAll("img").forEach((img) => {
+      img.loading = img.closest(".hero, .intro") ? "eager" : "lazy";
+      img.decoding = "async";
+      img.addEventListener("error", () => {
+        img.style.opacity = "0";
+        img.parentElement && img.parentElement.classList.add("image-fallback");
+      }, { once: true });
+    });
+
+    if (menuToggle) {
+      menuToggle.addEventListener("click", () => {
+        const open = document.body.classList.toggle("menu-open");
+        menuToggle.setAttribute("aria-expanded", String(open));
+      });
+    }
+
+    navTargets.forEach((link) => {
+      link.addEventListener("click", () => {
+        document.body.classList.remove("menu-open");
+        menuToggle && menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const activeLinks = [...document.querySelectorAll(".nav-links a[href^='#']")];
+    const activeSections = activeLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        activeLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+        });
+      });
+    }, { rootMargin: "-38% 0px -54% 0px", threshold: 0.01 });
+    activeSections.forEach((section) => sectionObserver.observe(section));
+
+    function loadExperience() {
+      setTimeout(() => document.body.classList.add("is-loaded"), prefersReduced ? 0 : 6200);
+    }
+
+    window.addEventListener("load", loadExperience);
+    document.getElementById("intro").addEventListener("click", () => document.body.classList.add("is-loaded"));
+
+    window.addEventListener("scroll", () => {
+      nav.classList.toggle("scrolled", window.scrollY > 40);
+    }, { passive: true });
+
+    if (!prefersReduced && cursor) {
+      window.addEventListener("pointermove", (event) => {
+        cursor.style.left = event.clientX + "px";
+        cursor.style.top = event.clientY + "px";
+      });
+      document.querySelectorAll("a, button, .tilt, .collection-card").forEach((el) => {
+        el.addEventListener("pointerenter", () => cursor.classList.add("active"));
+        el.addEventListener("pointerleave", () => cursor.classList.remove("active"));
+      });
+    }
+
+    function buildWeaveCanvas() {
+      const canvas = document.getElementById("weaveCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let time = 0;
+      const fibers = Array.from({ length: 80 }, (_, i) => ({
+        phase: Math.random() * Math.PI * 2,
+        speed: .45 + Math.random() * .65,
+        offset: i / 80
+      }));
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        width = canvas.width = Math.max(1, Math.floor(rect.width * Math.min(devicePixelRatio, 2)));
+        height = canvas.height = Math.max(1, Math.floor(rect.height * Math.min(devicePixelRatio, 2)));
+      }
+
+      function threadPath(horizontal, index, color, glow) {
+        const count = horizontal ? 34 : 42;
+        const step = (horizontal ? height : width) / count;
+        const base = step * index;
+        const amp = (horizontal ? height : width) * .012;
+        ctx.beginPath();
+        for (let p = -40; p <= (horizontal ? width : height) + 40; p += 18) {
+          const wave = Math.sin(p * .008 + time * fibers[index % fibers.length].speed + fibers[index % fibers.length].phase) * amp;
+          const x = horizontal ? p : base + wave;
+          const y = horizontal ? base + wave : p;
+          if (p === -40) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = color;
+        ctx.lineWidth = Math.max(1, devicePixelRatio * (index % 5 === 0 ? 1.35 : .72));
+        ctx.shadowColor = glow;
+        ctx.shadowBlur = index % 6 === 0 ? 18 * devicePixelRatio : 4 * devicePixelRatio;
+        ctx.stroke();
+      }
+
+      function draw() {
+        time += .018;
+        ctx.clearRect(0, 0, width, height);
+        const bg = ctx.createRadialGradient(width * .5, height * .48, 0, width * .5, height * .48, Math.max(width, height) * .68);
+        bg.addColorStop(0, "rgba(214,173,97,.12)");
+        bg.addColorStop(.45, "rgba(8,63,48,.08)");
+        bg.addColorStop(1, "rgba(0,0,0,.0)");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, width, height);
+        for (let i = 1; i < 42; i++) threadPath(false, i, "rgba(214,173,97,.58)", "rgba(214,173,97,.65)");
+        for (let i = 1; i < 34; i++) threadPath(true, i, "rgba(34,116,85,.54)", "rgba(68,170,122,.48)");
+        ctx.shadowBlur = 0;
+        for (let i = 0; i < 52; i++) {
+          const f = fibers[i];
+          const x = ((f.offset + time * .018 * f.speed) % 1) * width;
+          const y = height * (.22 + .56 * ((Math.sin(time * .6 + f.phase) + 1) / 2));
+          ctx.fillStyle = "rgba(255,226,164,.55)";
+          ctx.beginPath();
+          ctx.arc(x, y, (1 + (i % 4)) * Math.min(devicePixelRatio, 2), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      draw();
+      window.addEventListener("resize", resize);
+    }
+
+    if (!prefersReduced) buildWeaveCanvas();
+
+    const particles = document.getElementById("particles");
+    for (let i = 0; i < 70; i++) {
+      const dot = document.createElement("span");
+      dot.className = "particle";
+      dot.style.left = Math.random() * 100 + "%";
+      dot.style.top = Math.random() * 100 + "%";
+      dot.style.setProperty("--speed", (4 + Math.random() * 8) + "s");
+      dot.style.animationDelay = (-Math.random() * 8) + "s";
+      particles.appendChild(dot);
+    }
+
+    function introCanvas() {
+      const canvas = document.getElementById("introCanvas");
+      const ctx = canvas.getContext("2d");
+      let width, height, time = 0;
+      const dust = Array.from({ length: 110 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: .5 + Math.random() * 1.8,
+        v: .15 + Math.random() * .45
+      }));
+
+      function resize() {
+        width = canvas.width = window.innerWidth * devicePixelRatio;
+        height = canvas.height = window.innerHeight * devicePixelRatio;
+      }
+
+      function draw() {
+        time += .008;
+        ctx.clearRect(0, 0, width, height);
+        const grad = ctx.createLinearGradient(0, height * .2, width, height * .8);
+        grad.addColorStop(0, "rgba(4,18,14,.08)");
+        grad.addColorStop(.45, "rgba(214,173,97,.26)");
+        grad.addColorStop(1, "rgba(6,41,31,.05)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        for (let x = -40; x <= width + 40; x += 24) {
+          const y = height * .54 + Math.sin(x * .004 + time * 5) * 52 * devicePixelRatio + Math.sin(x * .011 + time * 2) * 18 * devicePixelRatio;
+          if (x === -40) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.lineTo(width + 40, height);
+        ctx.lineTo(-40, height);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,238,194,.13)";
+        ctx.lineWidth = devicePixelRatio;
+        for (let i = 0; i < 18; i++) {
+          ctx.beginPath();
+          for (let x = -40; x <= width + 40; x += 34) {
+            const y = height * (.46 + i * .015) + Math.sin(x * .004 + time * (4 + i * .08)) * (24 + i * 2) * devicePixelRatio;
+            if (x === -40) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        dust.forEach((p) => {
+          p.y -= p.v * .0008;
+          if (p.y < -.05) p.y = 1.05;
+          ctx.fillStyle = "rgba(214,173,97,.62)";
+          ctx.beginPath();
+          ctx.arc(p.x * width, p.y * height, p.r * devicePixelRatio, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      draw();
+      window.addEventListener("resize", resize);
+    }
+    introCanvas();
+
+    if (!prefersReduced && window.Lenis) {
+      const lenis = new Lenis({ duration: 1.18, smoothWheel: true, wheelMultiplier: .88 });
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
+    if (!prefersReduced && window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray(".reveal").forEach((el) => {
+        gsap.fromTo(el, { y: 44, opacity: 0, filter: "blur(8px)" }, {
+          y: 0,
+          opacity: 1,
+          filter: "blur(0px)",
+          duration: 1.15,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 84%" }
+        });
+      });
+
+      gsap.utils.toArray("[data-parallax]").forEach((el) => {
+        gsap.to(el, {
+          yPercent: -12,
+          ease: "none",
+          scrollTrigger: { trigger: el, scrub: true }
+        });
+      });
+
+      const gallery = document.getElementById("gallery");
+      if (gallery && window.innerWidth > 760) {
+        gsap.to(gallery, {
+          x: () => -(gallery.scrollWidth - window.innerWidth + window.innerWidth * .12),
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".lookbook",
+            start: "top top",
+            end: () => "+=" + gallery.scrollWidth,
+            pin: true,
+            scrub: 1,
+            invalidateOnRefresh: true
+          }
+        });
+      }
+    }
+
+    document.querySelectorAll(".tilt").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        card.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-8px)`;
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "rotateY(0deg) rotateX(0deg) translateY(0)";
+      });
+    });
+
+    document.querySelectorAll(".magnetic").forEach((btn) => {
+      btn.addEventListener("pointermove", (event) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (event.clientX - rect.left - rect.width / 2) * .18;
+        const y = (event.clientY - rect.top - rect.height / 2) * .18;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.transform = "translate(0, 0)";
+      });
+    });
+
+    function buildFabric3d() {
+      if (!window.THREE) return;
+      const canvas = document.getElementById("fabric3d");
+      const wrap = canvas.parentElement;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, 1, .1, 100);
+      camera.position.set(0, 0, 4.7);
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      const geometry = new THREE.PlaneGeometry(4.2, 3.2, 120, 90);
+      const material = new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 },
+          uMouse: { value: new THREE.Vector2(.5, .5) },
+          uGold: { value: new THREE.Color("#d6ad61") },
+          uGreen: { value: new THREE.Color("#0b3d2f") }
+        },
+        vertexShader: `
+          uniform float uTime;
+          uniform vec2 uMouse;
+          varying vec2 vUv;
+          varying float vWave;
+          void main() {
+            vUv = uv;
+            vec3 p = position;
+            float wave = sin((p.x + uTime * .65) * 4.2) * .13;
+            wave += sin((p.y - uTime * .45) * 7.0) * .07;
+            wave += sin((p.x + p.y + uTime) * 9.0) * .035;
+            p.z += wave;
+            p.x += (uMouse.x - .5) * .12 * sin(uv.y * 3.14159);
+            p.y += (uMouse.y - .5) * .08 * sin(uv.x * 3.14159);
+            vWave = wave;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uGold;
+          uniform vec3 uGreen;
+          uniform float uTime;
+          varying vec2 vUv;
+          varying float vWave;
+          void main() {
+            float weave = step(.48, fract(vUv.x * 90.0)) * .05 + step(.55, fract(vUv.y * 70.0)) * .04;
+            float sheen = smoothstep(.18, .95, sin((vUv.x + vUv.y + uTime * .18) * 6.28318) * .5 + .5);
+            vec3 base = mix(uGreen, vec3(.03, .04, .035), vUv.y * .38);
+            vec3 color = base + weave + uGold * (sheen * .18 + vWave * .7);
+            float edge = smoothstep(.0, .08, vUv.x) * smoothstep(1.0, .92, vUv.x) * smoothstep(.0, .08, vUv.y) * smoothstep(1.0, .92, vUv.y);
+            gl_FragColor = vec4(color, edge * .96);
+          }
+        `,
+        transparent: true,
+        side: THREE.DoubleSide
+      });
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.rotation.x = -.22;
+      scene.add(mesh);
+      const glow = new THREE.PointLight("#d6ad61", 1.6, 12);
+      glow.position.set(1.8, 1.2, 3);
+      scene.add(glow);
+
+      function resize() {
+        const rect = wrap.getBoundingClientRect();
+        camera.aspect = rect.width / rect.height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(rect.width, rect.height, false);
+      }
+
+      wrap.addEventListener("pointermove", (event) => {
+        const rect = wrap.getBoundingClientRect();
+        material.uniforms.uMouse.value.set((event.clientX - rect.left) / rect.width, 1 - (event.clientY - rect.top) / rect.height);
+      });
+
+      function animate(time) {
+        material.uniforms.uTime.value = time * .001;
+        mesh.rotation.y = Math.sin(time * .00042) * .22;
+        mesh.rotation.z = Math.sin(time * .00032) * .035;
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      }
+      resize();
+      animate(0);
+      window.addEventListener("resize", resize);
+    }
+    if (!prefersReduced) buildFabric3d();
+  </script>
+</body>
+</html>
